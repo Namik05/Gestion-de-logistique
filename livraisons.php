@@ -41,6 +41,10 @@ include 'src/includes/header.php';
 include 'src/includes/sidebar.php';
 ?>
 
+<style>
+    nav#navbar { display: none; }
+</style>
+
 <main class="admin-content">
     <header class="page-header">
         <div>
