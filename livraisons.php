@@ -7,9 +7,8 @@ if (!isset($_SESSION['user'])) {
 
 require_once 'src/config/db.php';
 
-// Fetch Deliveries
+// Fetch National Deliveries only
 $livraisonsNational = [];
-$livraisonsInternational = [];
 
 if ($pdo) {
     $stmt = $pdo->query("
@@ -18,28 +17,21 @@ if ($pdo) {
             l.date_livraison, 
             l.destination, 
             l.statut_livraison, 
-            c.portee, 
+            c.id_commande,
             e.nom_entreprise 
         FROM livraisons l
         JOIN commandes c ON l.id_commande = c.id_commande
         LEFT JOIN entreprises e ON c.id_entreprise = e.id_entreprise
+        WHERE c.portee = 'NATIONAL'
         ORDER BY l.date_livraison DESC
     ");
     
-    $allLivraisons = $stmt->fetchAll();
-    
-    foreach ($allLivraisons as $liv) {
-        if ($liv['portee'] === 'NATIONAL') {
-            $livraisonsNational[] = $liv;
-        } else {
-            $livraisonsInternational[] = $liv;
-        }
-    }
+    $livraisonsNational = $stmt->fetchAll();
 }
-
-include 'src/includes/header.php';
-include 'src/includes/sidebar.php';
 ?>
+
+<?php include 'src/includes/header.php'; ?>
+<?php include 'src/includes/sidebar.php'; ?>
 
 <style>
     nav#navbar { display: none; }
@@ -49,7 +41,7 @@ include 'src/includes/sidebar.php';
     <header class="page-header">
         <div>
             <h1>Gestion des Livraisons</h1>
-            <p>Suivez et gérez vos expéditions nationales et internationales.</p>
+            <p>Suivez et gérez vos expéditions nationales.</p>
         </div>
         <div class="header-actions">
             <!-- Placeholder for future functionality, or link to create order -->
@@ -59,13 +51,8 @@ include 'src/includes/sidebar.php';
         </div>
     </header>
 
-    <div class="tabs">
-        <button class="tab-btn active" onclick="openTab(event, 'national')">National</button>
-        <button class="tab-btn" onclick="openTab(event, 'international')">International</button>
-    </div>
 
-    <!-- National Tab -->
-    <div id="national" class="tab-content glass" style="display: block;">
+    <div class="content-card glass">
         <table class="data-table">
             <thead>
                 <tr>
@@ -102,45 +89,6 @@ include 'src/includes/sidebar.php';
             </tbody>
         </table>
     </div>
-
-    <!-- International Tab -->
-    <div id="international" class="tab-content glass" style="display: none;">
-         <table class="data-table">
-            <thead>
-                <tr>
-                    <th>ID</th>
-                    <th>Date</th>
-                    <th>Client</th>
-                    <th>Destination</th>
-                    <th>Statut</th>
-                    <th>Actions</th>
-                </tr>
-            </thead>
-             <tbody>
-                <?php if (empty($livraisonsInternational)): ?>
-                    <tr><td colspan="6" class="empty-state">Aucune livraison internationale en cours.</td></tr>
-                <?php else: ?>
-                    <?php foreach ($livraisonsInternational as $liv): ?>
-                        <tr>
-                            <td>#INT-<?php echo str_pad($liv['id_livraison'], 4, '0', STR_PAD_LEFT); ?></td>
-                            <td><?php echo date('d/m/Y', strtotime($liv['date_livraison'])); ?></td>
-                            <td class="client-name"><?php echo htmlspecialchars($liv['nom_entreprise'] ?? 'N/A'); ?></td>
-                            <td><?php echo htmlspecialchars($liv['destination']); ?></td>
-                            <td>
-                                <span class="status-badge <?php echo strtolower($liv['statut_livraison']); ?>">
-                                    <?php echo $liv['statut_livraison']; ?>
-                                </span>
-                            </td>
-                            <td class="actions">
-                                <button class="btn-icon" title="Voir"><i data-lucide="eye"></i></button>
-                                <button class="btn-icon" title="Modifier"><i data-lucide="edit-2"></i></button>
-                            </td>
-                        </tr>
-                    <?php endforeach; ?>
-                <?php endif; ?>
-            </tbody>
-        </table>
-    </div>
 </main>
 
 <style>
@@ -159,10 +107,12 @@ include 'src/includes/sidebar.php';
         background: none;
         border: none;
         color: var(--text-secondary);
-        padding: 10px 20px;
+        padding: 12px 24px;
         cursor: pointer;
-        font-size: 1rem;
-        font-weight: 500;
+        font-size: 0.9rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
         position: relative;
         transition: 0.3s;
     }
@@ -171,37 +121,60 @@ include 'src/includes/sidebar.php';
     .tab-btn.active::after {
         content: '';
         position: absolute;
-        bottom: -2px;
+        bottom: -1px;
         left: 0;
         width: 100%;
-        height: 2px;
-        background: var(--accent-blue);
-        box-shadow: 0 0 10px var(--accent-blue);
+        height: 3px;
+        background: linear-gradient(90deg, transparent, var(--accent-blue), transparent);
+        box-shadow: 0 0 15px rgba(157, 113, 83, 0.4);
     }
 
     /* Table Styles */
-    .tab-content { padding: 25px; border-radius: 16px; animation: fadeIn 0.3s ease; }
+    .content-card { padding: 0; overflow: hidden; }
     .data-table { width: 100%; border-collapse: collapse; }
-    .data-table th { text-align: left; padding: 15px; color: var(--text-secondary); font-weight: 600; border-bottom: 1px solid var(--glass-border); }
-    .data-table td { padding: 15px; border-bottom: 1px solid rgba(255,255,255,0.03); color: var(--text-primary); }
+    .data-table th { 
+        text-align: left; 
+        padding: 20px; 
+        color: var(--text-secondary); 
+        font-weight: 700; 
+        font-size: 0.8rem;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        border-bottom: 1px solid var(--glass-border); 
+        background: rgba(157, 113, 83, 0.05);
+    }
+    .data-table td { padding: 18px 20px; border-bottom: 1px solid rgba(197, 160, 89, 0.05); color: var(--text-primary); }
     .data-table tr:last-child td { border-bottom: none; }
-    .data-table tr:hover td { background: rgba(255,255,255,0.02); }
+    .data-table tr:hover td { background: rgba(157, 113, 83, 0.02); }
     
     .client-name { font-weight: 600; }
     .empty-state { text-align: center; padding: 40px; color: var(--text-secondary); font-style: italic; }
 
     /* Status Badges */
     .status-badge { padding: 5px 12px; border-radius: 20px; font-size: 0.85rem; font-weight: 600; display: inline-block; }
-    .status-badge.en_transit, .status-badge.en_cours { background: rgba(59, 130, 246, 0.15); color: #60a5fa; border: 1px solid rgba(59, 130, 246, 0.2); }
-    .status-badge.livre { background: rgba(16, 185, 129, 0.15); color: #34d399; border: 1px solid rgba(16, 185, 129, 0.2); }
-    .status-badge.retard { background: rgba(239, 68, 68, 0.15); color: #f87171; border: 1px solid rgba(239, 68, 68, 0.2); }
-    .status-badge.expedie { background: rgba(245, 158, 11, 0.15); color: #fbbf24; border: 1px solid rgba(245, 158, 11, 0.2); }
+    .status-badge.en_transit, .status-badge.en_cours { background: rgba(157, 113, 83, 0.15); color: #9d7153; border: 1px solid rgba(157, 113, 83, 0.2); }
+    .status-badge.livre { background: rgba(139, 157, 119, 0.15); color: #8b9d77; border: 1px solid rgba(139, 157, 119, 0.2); }
+    .status-badge.retard { background: rgba(163, 91, 79, 0.15); color: #a35b4f; border: 1px solid rgba(163, 91, 79, 0.2); }
+    .status-badge.expedie, .status-badge.planifie { background: rgba(212, 175, 55, 0.15); color: #d4af37; border: 1px solid rgba(212, 175, 55, 0.2); }
 
     /* Actions */
-    .actions { display: flex; gap: 8px; }
-    .btn-icon { background: rgba(255,255,255,0.05); border: none; color: var(--text-secondary); padding: 6px; border-radius: 6px; cursor: pointer; transition: 0.2s; }
-    .btn-icon:hover { background: var(--accent-blue); color: white; }
-    .btn-icon i { width: 16px; height: 16px; }
+    .actions { display: flex; gap: 10px; }
+    .btn-icon { 
+        background: rgba(197, 160, 89, 0.05); 
+        border: 1px solid rgba(197, 160, 89, 0.1); 
+        color: var(--text-secondary); 
+        padding: 8px; 
+        border-radius: 8px; 
+        cursor: pointer; 
+        transition: 0.2s; 
+    }
+    .btn-icon:hover { 
+        background: rgba(157, 113, 83, 0.1); 
+        color: var(--accent-blue); 
+        border-color: var(--accent-blue);
+        transform: translateY(-1px);
+    }
+    .btn-icon i { width: 18px; height: 18px; }
 
     @keyframes fadeIn { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: translateY(0); } }
 </style>

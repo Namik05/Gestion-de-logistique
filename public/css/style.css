@@ -1,27 +1,39 @@
 :root {
-    --bg-color: #0c0c0e;
-    --card-bg: rgba(255, 255, 255, 0.03);
-    --glass-border: rgba(255, 255, 255, 0.08);
-    --accent-blue: #3b82f6;
-    --accent-green: #10b981;
-    --accent-red: #ef4444;
-    --text-primary: #f3f4f6;
-    --text-secondary: #9ca3af;
+    --bg-color: #f8f6f2;
+    /* Creamy White */
+    --card-bg: rgba(255, 255, 255, 0.8);
+    --glass-border: rgba(157, 113, 83, 0.15);
+    --accent-blue: #9d7153;
+    --accent-gold: #c5a059;
+    --accent-green: #8b9d77;
+    --accent-red: #a35b4f;
+    --text-primary: #1a1512;
+    --text-secondary: #5c554e;
+    --bg-overlay: rgba(248, 246, 242, 0.9);
+    --bg-img: url('../img/logitrack_light_bg.png');
     --font-main: 'Inter', system-ui, -apple-system, sans-serif;
     --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
+body.dark-mode {
+    --bg-color: #f1e5df;
+    --card-bg: rgba(30, 25, 22, 0.4);
+    --glass-border: rgba(184, 134, 11, 0.15);
+    --text-primary: #f5f0e1;
+    --text-secondary: #b5a48b;
+    --bg-overlay: rgba(13, 11, 10, 0.85);
+    --bg-img: url('../img/logitrack_bg.png');
+}
+
 * {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
+    transition: background-color 0.3s ease, border-color 0.3s ease, color 0.3s ease, box-shadow 0.3s ease;
 }
 
 body {
     background-color: var(--bg-color);
     background-image:
-        linear-gradient(rgba(12, 12, 14, 0.82), rgba(12, 12, 14, 0.82)),
-        url('../img/logitrack_bg.png');
+        linear-gradient(var(--bg-overlay), var(--bg-overlay)),
+        var(--bg-img);
     background-size: cover;
     background-position: center;
     background-attachment: fixed;
@@ -51,39 +63,45 @@ h3 {
 
 /* Buttons */
 .btn {
-    padding: 12px 24px;
-    border-radius: 12px;
-    font-weight: 600;
+    padding: 12px 28px;
+    border-radius: 10px;
+    font-weight: 700;
     cursor: pointer;
     transition: var(--transition);
     display: inline-flex;
     align-items: center;
-    gap: 8px;
+    justify-content: center;
+    gap: 10px;
     text-decoration: none;
     border: none;
-    font-size: 0.95rem;
+    font-size: 0.9rem;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
 }
 
 .btn-primary {
-    background: var(--accent-blue);
-    color: white;
-    box-shadow: 0 4px 15px rgba(59, 130, 246, 0.3);
+    background: linear-gradient(135deg, #9d7153 0%, #7a5840 100%);
+    color: #f5f0e1;
+    box-shadow: 0 4px 15px rgba(157, 113, 83, 0.25);
+    border: 1px solid rgba(255, 255, 255, 0.1);
 }
 
 .btn-primary:hover {
     transform: translateY(-2px);
-    box-shadow: 0 8px 25px rgba(59, 130, 246, 0.5);
+    box-shadow: 0 8px 25px rgba(157, 113, 83, 0.4);
+    filter: brightness(1.1);
 }
 
 .btn-outline {
-    background: transparent;
+    background: rgba(255, 255, 255, 0.03);
     border: 1px solid var(--glass-border);
     color: var(--text-primary);
 }
 
 .btn-outline:hover {
-    background: rgba(255, 255, 255, 0.05);
-    border-color: white;
+    background: rgba(157, 113, 83, 0.1);
+    border-color: var(--accent-blue);
+    color: var(--accent-blue);
 }
 
 /* Navbar */
@@ -100,8 +118,9 @@ nav {
 }
 
 nav.scrolled {
-    background: rgba(12, 12, 14, 0.8);
-    backdrop-filter: blur(10px);
+    background: var(--card-bg);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
     padding: 15px 50px;
     border-bottom: 1px solid var(--glass-border);
 }
@@ -109,7 +128,7 @@ nav.scrolled {
 .logo {
     font-size: 1.5rem;
     font-weight: 800;
-    background: linear-gradient(45deg, #3b82f6, #60a5fa);
+    background: linear-gradient(45deg, var(--accent-blue), var(--accent-gold));
     -webkit-background-clip: text;
     background-clip: text;
     -webkit-text-fill-color: transparent;
@@ -269,31 +288,33 @@ section {
     padding: 40px;
 }
 
-.form-group {
-    margin-bottom: 20px;
-}
-
-.form-group label {
-    display: block;
-    margin-bottom: 8px;
-    font-weight: 500;
-}
-
 .form-control {
     width: 100%;
-    padding: 12px 16px;
-    background: rgba(255, 255, 255, 0.05);
+    padding: 14px 18px;
+    background: rgba(13, 11, 10, 0.6);
     border: 1px solid var(--glass-border);
-    border-radius: 8px;
-    color: white;
+    border-radius: 10px;
+    color: var(--text-primary);
     font-family: inherit;
     transition: var(--transition);
+    font-size: 0.95rem;
 }
 
 .form-control:focus {
     outline: none;
     border-color: var(--accent-blue);
-    background: rgba(255, 255, 255, 0.1);
+    background: rgba(43, 31, 23, 0.4);
+    box-shadow: 0 0 0 4px rgba(157, 113, 83, 0.1);
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 10px;
+    font-weight: 600;
+    font-size: 0.85rem;
+    color: var(--text-secondary);
+    text-transform: uppercase;
+    letter-spacing: 1px;
 }
 
 textarea.form-control {

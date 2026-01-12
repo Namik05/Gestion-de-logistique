@@ -173,17 +173,17 @@ include 'src/includes/header.php';
     .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
     .form-group { margin-bottom: 20px; }
     .form-group label { display: block; margin-bottom: 8px; font-weight: 500; color: var(--text-secondary); }
-    .form-control { width: 100%; padding: 12px 16px; background: rgba(255, 255, 255, 0.05); border: 1px solid var(--glass-border); border-radius: 10px; color: var(--text-primary); font-family: inherit; }
-    .type-switcher { display: flex; gap: 10px; margin-bottom: 30px; background: rgba(255,255,255,0.05); padding: 5px; border-radius: 12px; }
-    .type-btn { flex: 1; padding: 12px; border-radius: 10px; border: none; background: transparent; color: var(--text-secondary); cursor: pointer; transition: 0.3s; font-weight: 600; }
-    .type-btn.active { background: var(--accent-blue); color: white; }
+    .form-control { width: 100%; padding: 12px 16px; background: rgba(157, 113, 83, 0.03); border: 1px solid var(--glass-border); border-radius: 10px; color: var(--text-primary); font-family: inherit; transition: 0.3s; }
+    .type-switcher { display: flex; gap: 10px; margin-bottom: 30px; background: var(--card-bg); padding: 5px; border-radius: 12px; border: 1px solid var(--glass-border); }
+    .type-btn { flex: 1; padding: 12px; border-radius: 10px; border: none; background: transparent; color: var(--text-secondary); cursor: pointer; transition: 0.3s; font-weight: 700; text-transform: uppercase; font-size: 0.8rem; letter-spacing: 0.5px; }
+    .type-btn.active { background: var(--accent-blue); color: var(--bg-color); box-shadow: 0 4px 12px rgba(157, 113, 83, 0.2); }
 
     /* Financial Fields Professional Style */
     .finance-grid {
         display: grid;
         grid-template-columns: repeat(3, 1fr);
         gap: 20px;
-        background: rgba(255, 255, 255, 0.02);
+        background: rgba(157, 113, 83, 0.02);
         padding: 25px;
         border-radius: 16px;
         border: 1px solid var(--glass-border);
@@ -205,10 +205,10 @@ include 'src/includes/header.php';
         padding-left: 45px;
     }
     .reste-display {
-        background: rgba(59, 130, 246, 0.05) !important;
-        border-color: rgba(59, 130, 246, 0.2) !important;
+        background: rgba(197, 160, 89, 0.08) !important;
+        border-color: rgba(197, 160, 89, 0.2) !important;
         color: var(--accent-blue) !important;
-        font-weight: 700 !important;
+        font-weight: 800 !important;
         font-size: 1.1rem !important;
     }
     .reste-display.settled {
@@ -411,10 +411,10 @@ include 'src/includes/header.php';
             </div>
 
             <div style="margin-top: 40px; display: flex; gap: 15px;">
-                <button type="submit" name="submit_reception" class="btn btn-primary" style="flex: 2; height: 50px; font-size: 1rem;">
+                <button type="submit" name="submit_reception" class="btn btn-primary" style="flex: 2; height: 55px; font-size: 1rem;">
                     Enregistrer la Réception
                 </button>
-                <a href="reception.php" class="btn" style="flex: 1; background: rgba(255,255,255,0.05); text-align: center; line-height: 3; height: 50px;">Annuler</a>
+                <a href="reception.php" class="btn btn-outline" style="flex: 1; height: 55px;">Annuler</a>
             </div>
         </form>
     </div>

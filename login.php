@@ -53,129 +53,180 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     <style>
         .login-page {
             height: 100vh;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            background: var(--bg-color);
+        }
+        .login-visual {
+            position: relative;
+            background: linear-gradient(rgba(157, 113, 83, 0.35), rgba(13, 11, 10, 0.85)), url('public/img/logistics_concept_hd.png');
+            background-size: cover;
+            background-position: center;
             display: flex;
             align-items: center;
             justify-content: center;
-            background: linear-gradient(rgba(12, 12, 14, 0.85), rgba(12, 12, 14, 0.85)), url('public/img/logitrack_bg.png');
-            background-size: cover;
-            background-position: center;
-            background-attachment: fixed;
+            padding: 60px;
+            color: white;
+            text-align: center;
+            image-rendering: -webkit-optimize-contrast;
+        }
+        .visual-content {
+            z-index: 10;
+            max-width: 500px;
+            animation: fadeIn 0.8s ease;
+        }
+        .visual-content h2 { font-size: 3rem; font-weight: 800; margin-bottom: 20px; line-height: 1.1; }
+        .visual-content p { font-size: 1.1rem; opacity: 0.9; line-height: 1.6; }
+
+        .login-form-side {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 40px;
+            overflow-y: auto;
         }
         .login-card {
             width: 100%;
-            max-width: 450px;
-            padding: 40px;
+            max-width: 480px;
+            padding: 0;
+            background: transparent;
+            border: none;
+            box-shadow: none;
             animation: fadeIn 0.6s ease;
         }
         .login-header {
-            text-align: center;
-            margin-bottom: 30px;
+            text-align: left;
+            margin-bottom: 35px;
         }
         .login-header .logo {
-            font-size: 2rem;
-            margin-bottom: 10px;
+            font-size: 2.2rem;
+            margin-bottom: 15px;
+            background: linear-gradient(45deg, var(--accent-blue), var(--accent-gold));
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            font-weight: 800;
         }
         .login-tabs {
             display: flex;
-            gap: 10px;
-            margin-bottom: 30px;
-            background: rgba(255, 255, 255, 0.05);
-            padding: 5px;
-            border-radius: 12px;
+            gap: 15px;
+            margin-bottom: 35px;
+            border-bottom: 1px solid var(--glass-border);
+            padding-bottom: 10px;
         }
         .login-tab {
-            flex: 1;
-            padding: 10px;
-            text-align: center;
+            padding: 10px 0;
             cursor: pointer;
-            border-radius: 8px;
-            transition: var(--transition);
-            font-weight: 600;
-            font-size: 0.9rem;
+            transition: 0.3s;
+            font-weight: 700;
+            font-size: 1rem;
             color: var(--text-secondary);
+            position: relative;
         }
-        .login-tab.active {
+        .login-tab.active { color: var(--accent-blue); }
+        .login-tab.active::after {
+            content: '';
+            position: absolute;
+            bottom: -11px;
+            left: 0;
+            width: 100%;
+            height: 3px;
             background: var(--accent-blue);
-            color: white;
         }
         .error-msg {
-            background: rgba(239, 68, 68, 0.1);
+            background: rgba(163, 91, 79, 0.1);
             color: var(--accent-red);
-            padding: 12px;
-            border-radius: 8px;
-            margin-bottom: 20px;
+            padding: 15px;
+            border-radius: 12px;
+            margin-bottom: 25px;
             font-size: 0.9rem;
-            border: 1px solid rgba(239, 68, 68, 0.2);
+            border-left: 4px solid var(--accent-red);
+        }
+
+        @media (max-width: 900px) {
+            .login-page { grid-template-columns: 1fr; }
+            .login-visual { display: none; }
         }
     </style>
 </head>
 <body class="login-page">
-    <div class="login-card glass">
-        <div class="login-header">
-            <div class="logo">LOGITRACK</div>
-            <p style="color: var(--text-secondary);">Accédez à votre espace logistique</p>
+    <div class="login-visual">
+        <div class="visual-content">
+            <div class="badge-new" style="background: rgba(255,255,255,0.1); color: white; border-color: rgba(255,255,255,0.2); margin-bottom: 15px;">Smart Analytics</div>
+            <h2>L'Excellence <br>Logistique</h2>
+            <p>Optimisez chaque étape de votre supply chain avec nos outils de pilotage intelligents et notre interface de gestion unifiée.</p>
         </div>
+    </div>
 
-        <?php if ($error): ?>
-            <div class="error-msg"><?php echo $error; ?></div>
-        <?php endif; ?>
-
-        <div class="login-tabs">
-            <div class="login-tab active" onclick="switchTab('login')">Connexion</div>
-            <div class="login-tab" onclick="switchTab('signup')">Inscription</div>
-        </div>
-
-        <form id="login-form" action="login.php" method="POST">
-            <div class="form-group">
-                <label>Email Professionnel</label>
-                <input type="email" name="email" class="form-control" placeholder="nom@entreprise.com" required>
+    <div class="login-form-side">
+        <div class="login-card">
+            <div class="login-header">
+                <div class="logo">LOGITRACK</div>
+                <h3 style="font-size: 1.5rem; font-weight: 700; margin-bottom: 5px;">Bienvenue</h3>
+                <p style="color: var(--text-secondary);">Identifiez-vous pour accéder au tableau de bord.</p>
             </div>
-            <div class="form-group">
-                <label>Mot de passe</label>
-                <input type="password" name="password" class="form-control" placeholder="••••••••" required>
-            </div>
-            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 25px;">
-                <label style="display: flex; align-items: center; gap: 8px; font-size: 0.85rem; color: var(--text-secondary); cursor: pointer;">
-                    <input type="checkbox" style="accent-color: var(--accent-blue);"> Se souvenir de moi
-                </label>
-                <a href="#" style="font-size: 0.85rem; color: var(--accent-blue); text-decoration: none;">Oublié ?</a>
-            </div>
-            <button type="submit" class="btn btn-primary" style="width: 100%;">Se Connecter</button>
-        </form>
 
-        <form id="signup-form" style="display: none;">
-            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px;">
+            <?php if ($error): ?>
+                <div class="error-msg"><?php echo $error; ?></div>
+            <?php endif; ?>
+
+            <div class="login-tabs">
+                <div class="login-tab active" onclick="switchTab('login')">Connexion</div>
+                <div class="login-tab" onclick="switchTab('signup')">Inscription</div>
+            </div>
+
+            <form id="login-form" action="login.php" method="POST">
                 <div class="form-group">
-                    <label>Nom</label>
-                    <input type="text" class="form-control" placeholder="Nom">
+                    <label>Email Professionnel</label>
+                    <input type="email" name="email" class="form-control" placeholder="nom@entreprise.com" required>
                 </div>
                 <div class="form-group">
-                    <label>Prénom</label>
-                    <input type="text" class="form-control" placeholder="Prénom">
+                    <label>Mot de passe</label>
+                    <input type="password" name="password" class="form-control" placeholder="••••••••" required>
                 </div>
-            </div>
-            <div class="form-group">
-                <label>Email</label>
-                <input type="email" class="form-control" placeholder="votre@email.com">
-            </div>
-            <div class="form-group">
-                <label>Rôle</label>
-                <select class="form-control" style="background: #1a1a1c;">
-                    <option value="EMPLOYE">Employé Logistique</option>
-                    <option value="ADMIN">Administrateur / Manager</option>
-                </select>
-            </div>
-            <div class="form-group">
-                <label>Mot de passe</label>
-                <input type="password" class="form-control" placeholder="Créer un mot de passe">
-            </div>
-            <button type="button" class="btn btn-primary" style="width: 100%;" onclick="alert('Inscription bientôt disponible')">S'inscrire</button>
-        </form>
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 30px;">
+                    <label style="display: flex; align-items: center; gap: 8px; font-size: 0.9rem; color: var(--text-secondary); cursor: pointer;">
+                        <input type="checkbox" style="accent-color: var(--accent-blue);"> Se souvenir de moi
+                    </label>
+                    <a href="#" style="font-size: 0.9rem; color: var(--accent-blue); text-decoration: none; font-weight: 600;">Oublié ?</a>
+                </div>
+                <button type="submit" class="btn btn-primary" style="width: 100%; height: 55px; font-size: 1rem;">Accéder au Système</button>
+            </form>
 
-        <div style="text-align: center; margin-top: 30px;">
-            <a href="index.php" style="color: var(--text-secondary); text-decoration: none; font-size: 0.9rem; display: flex; align-items: center; justify-content: center; gap: 8px;">
-                <i data-lucide="arrow-left" style="width: 16px;"></i> Retour à l'accueil
-            </a>
+            <form id="signup-form" style="display: none;">
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px;">
+                    <div class="form-group">
+                        <label>Nom</label>
+                        <input type="text" class="form-control" placeholder="Nom">
+                    </div>
+                    <div class="form-group">
+                        <label>Prénom</label>
+                        <input type="text" class="form-control" placeholder="Prénom">
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Email</label>
+                    <input type="email" class="form-control" placeholder="votre@email.com">
+                </div>
+                <div class="form-group">
+                    <label>Rôle</label>
+                    <select class="form-control">
+                        <option value="EMPLOYE">Employé Logistique</option>
+                        <option value="ADMIN">Administrateur / Manager</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Mot de passe</label>
+                    <input type="password" class="form-control" placeholder="Minimum 8 caractères">
+                </div>
+                <button type="button" class="btn btn-primary" style="width: 100%; height: 55px;" onclick="alert('Inscription bientôt disponible')">Créer un compte</button>
+            </form>
+
+            <div style="text-align: center; margin-top: 40px; border-top: 1px solid var(--glass-border); padding-top: 25px;">
+                <a href="index.php" style="color: var(--text-secondary); text-decoration: none; font-size: 0.95rem; display: flex; align-items: center; justify-content: center; gap: 10px; font-weight: 500;">
+                    <i data-lucide="home" style="width: 18px;"></i> Retour au site public
+                </a>
+            </div>
         </div>
     </div>
 

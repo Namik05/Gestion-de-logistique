@@ -36,7 +36,29 @@ try {
         (1, 'Palettes Bois', 'Palettes standard Europe', 'PCS', 15.00),
         (2, 'Film Étirable', 'Rouleau de film industriel', 'PCS', 8.50),
         (3, 'Conteneur 20ft', 'Conteneur maritime standard', 'PCS', 2500.00)",
-        "INSERT IGNORE INTO stock (id_produit, quantite) VALUES (1, 500), (2, 120), (3, 5)"
+        "INSERT IGNORE INTO stock (id_produit, quantite) VALUES (1, 500), (2, 120), (3, 5)",
+        // New professional fields
+        "ALTER TABLE factures ADD COLUMN IF NOT EXISTS avance DECIMAL(10,2) DEFAULT 0",
+        "ALTER TABLE factures ADD COLUMN IF NOT EXISTS reste DECIMAL(10,2) DEFAULT 0",
+        "ALTER TABLE factures ADD COLUMN IF NOT EXISTS ordre_virement VARCHAR(255) NULL",
+        "ALTER TABLE factures ADD COLUMN IF NOT EXISTS file_facture VARCHAR(255) NULL",
+        "ALTER TABLE receptions ADD COLUMN IF NOT EXISTS fichier_joint VARCHAR(255) NULL",
+        "ALTER TABLE receptions ADD COLUMN IF NOT EXISTS file_titre VARCHAR(255) NULL",
+        "ALTER TABLE receptions ADD COLUMN IF NOT EXISTS file_facture_intl VARCHAR(255) NULL",
+        "ALTER TABLE bons_commande ADD COLUMN IF NOT EXISTS file_bc VARCHAR(255) NULL",
+        "ALTER TABLE bons_livraison ADD COLUMN IF NOT EXISTS file_bl VARCHAR(255) NULL",
+        "CREATE TABLE IF NOT EXISTS documentation_transport (
+            id_transport INT AUTO_INCREMENT PRIMARY KEY,
+            nom_transporteur VARCHAR(150),
+            matricule VARCHAR(50),
+            montant_transport DECIMAL(10,2) DEFAULT 0,
+            file_facture_transport VARCHAR(255) NULL,
+            id_commande INT,
+            FOREIGN KEY (id_commande) REFERENCES commandes(id_commande),
+            ref_transport VARCHAR(100),
+            avance_transport DECIMAL(10,2) DEFAULT 0,
+            reste_transport DECIMAL(10,2) DEFAULT 0
+        )"
     ];
 
     foreach ($sqls as $sql) {

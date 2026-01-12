@@ -2,16 +2,105 @@
 
 <main>
     <!-- Hero Section -->
-    <section class="hero">
-        <div class="hero-content animate-fade-in">
-            <h1>Optimisez Votre <br><span style="color: var(--accent-blue);">Chaîne Logistique</span></h1>
-            <p>Une solution intégrée pour la gestion nationale et internationale de vos flux, ressources et documents logistiques.</p>
-            <div class="hero-btns">
-                <a href="login.php" class="btn btn-primary">Démarrer Maintenant</a>
-                <a href="#services" class="btn btn-outline">Voir nos services</a>
+    <section class="hero-v2">
+        <div class="hero-container">
+            <div class="hero-info animate-fade-in">
+                <div class="badge-new">Logistique 4.0</div>
+                <p style="margin-bottom: 15px; font-weight: 500; font-size: 1.1rem; color: var(--accent-gold);">Propulsez votre gestion vers l'ère Smart Logistics. Suivi prédictif, automatisation des documents et contrôle global de votre chaîne de valeur nationale et internationale.</p>
+                <h1>Intelligence Flux & <br><span>Optimisation Avancée</span></h1>
+                <div class="hero-actions" style="margin-top: 30px;">
+                    <a href="login.php" class="btn btn-primary">Espace Professionnel</a>
+                    <a href="#services" class="btn btn-outline">Voir nos Solutions</a>
+                </div>
+            </div>
+            <div class="hero-visual animate-fade-in" style="animation-delay: 0.2s;">
+                <div class="image-wrapper glass">
+                    <img src="public/img/logistics_concept_hd.png" alt="Smart Logistics Concept HD">
+                </div>
             </div>
         </div>
     </section>
+
+    <style>
+        .hero-v2 {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            padding: 100px 50px 50px;
+            background: radial-gradient(circle at 10% 20%, rgba(157, 113, 83, 0.05) 0%, transparent 50%);
+        }
+        .hero-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1.2fr 1.5fr;
+            gap: 60px;
+            align-items: center;
+        }
+        .badge-new {
+            display: inline-block;
+            padding: 6px 16px;
+            background: rgba(157, 113, 83, 0.1);
+            color: var(--accent-gold);
+            border-radius: 30px;
+            font-size: 0.85rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 20px;
+            border: 1px solid rgba(157, 113, 83, 0.2);
+        }
+        .hero-info h1 {
+            font-size: 4.2rem;
+            line-height: 1.1;
+            margin-bottom: 25px;
+            font-weight: 800;
+        }
+        .hero-info h1 span {
+            background: linear-gradient(45deg, var(--accent-blue), var(--accent-gold));
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .hero-info p {
+            font-size: 1.25rem;
+            color: var(--text-secondary);
+            margin-bottom: 40px;
+            max-width: 580px;
+            line-height: 1.7;
+        }
+        .hero-actions { display: flex; gap: 20px; }
+        
+        .hero-visual .image-wrapper {
+            padding: 12px;
+            border-radius: 28px;
+            transform: perspective(1200px) rotateY(-8deg) rotateX(2deg);
+            transition: 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: 0 40px 100px rgba(0,0,0,0.25);
+            background: rgba(255,255,255,0.03);
+            border: 1px solid rgba(157, 113, 83, 0.2);
+        }
+        .hero-visual .image-wrapper:hover {
+            transform: perspective(1200px) rotateY(0deg) rotateX(0deg) scale(1.02);
+            box-shadow: 0 50px 120px rgba(157, 113, 83, 0.15);
+        }
+        .hero-visual img {
+            width: 100%;
+            height: auto;
+            border-radius: 20px;
+            display: block;
+            filter: contrast(1.05) brightness(1.05) saturate(1.1);
+            image-rendering: high-quality;
+        }
+
+        @media (max-width: 1024px) {
+            .hero-v2 { padding-top: 100px; }
+            .hero-container { grid-template-columns: 1fr; text-align: center; }
+            .hero-info p { margin: 0 auto 40px; }
+            .hero-actions { justify-content: center; }
+            .hero-visual .image-wrapper { transform: none; }
+        }
+    </style>
 
     <!-- Services Section -->
     <section id="services">

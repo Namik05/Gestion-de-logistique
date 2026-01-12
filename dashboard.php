@@ -96,7 +96,7 @@ include 'src/includes/header.php';
     <!-- KPI Stats -->
     <div class="stats-grid">
         <div class="stat-card glass animate-fade-in" style="animation-delay: 0.1s;">
-            <div class="stat-icon" style="background: rgba(59, 130, 246, 0.1); color: var(--accent-blue);">
+            <div class="stat-icon" style="background: rgba(157, 113, 83, 0.1); color: var(--accent-blue);">
                 <i data-lucide="trending-up"></i>
             </div>
             <div class="stat-info">
@@ -106,7 +106,7 @@ include 'src/includes/header.php';
             </div>
         </div>
         <div class="stat-card glass animate-fade-in" style="animation-delay: 0.2s;">
-            <div class="stat-icon" style="background: rgba(16, 185, 129, 0.1); color: var(--accent-green);">
+            <div class="stat-icon" style="background: rgba(139, 157, 119, 0.1); color: var(--accent-green);">
                 <i data-lucide="truck"></i>
             </div>
             <div class="stat-info">
@@ -116,7 +116,7 @@ include 'src/includes/header.php';
             </div>
         </div>
         <div class="stat-card glass animate-fade-in" style="animation-delay: 0.3s;">
-            <div class="stat-icon" style="background: rgba(245, 158, 11, 0.1); color: #f59e0b;">
+            <div class="stat-icon" style="background: rgba(212, 175, 55, 0.1); color: var(--accent-gold);">
                 <i data-lucide="package-check"></i>
             </div>
             <div class="stat-info">
@@ -126,7 +126,7 @@ include 'src/includes/header.php';
             </div>
         </div>
         <div class="stat-card glass animate-fade-in" style="animation-delay: 0.4s;">
-            <div class="stat-icon" style="background: rgba(239, 68, 68, 0.1); color: var(--accent-red);">
+            <div class="stat-icon" style="background: rgba(163, 91, 79, 0.1); color: var(--accent-red);">
                 <i data-lucide="alert-triangle"></i>
             </div>
             <div class="stat-info">
@@ -180,8 +180,8 @@ include 'src/includes/header.php';
                     <tr style="border-bottom: 1px solid var(--glass-border);">
                         <td style="padding: 16px 0;">#<?php echo strtoupper(substr($op['type'], 0, 3)); ?>-<?php echo rand(1000, 9999); ?></td>
                         <td>
-                            <span style="background: <?php echo $op['type'] == 'LIVRAISON' ? 'rgba(59, 130, 246, 0.1)' : 'rgba(245, 158, 11, 0.1)'; ?>; 
-                                       color: <?php echo $op['type'] == 'LIVRAISON' ? 'var(--accent-blue)' : '#f59e0b'; ?>; 
+                            <span style="background: <?php echo $op['type'] == 'LIVRAISON' ? 'rgba(157, 113, 83, 0.1)' : 'rgba(197, 160, 89, 0.1)'; ?>; 
+                                       color: <?php echo $op['type'] == 'LIVRAISON' ? 'var(--accent-blue)' : 'var(--accent-gold)'; ?>; 
                                        padding: 4px 8px; border-radius: 6px; font-size: 0.8rem;">
                                 <?php echo $op['type']; ?>
                             </span>
@@ -208,26 +208,36 @@ include 'src/includes/header.php';
             datasets: [{
                 label: 'Livraisons',
                 data: [12, 19, 15, 25, 22, 10, 8],
-                borderColor: '#3b82f6',
+                borderColor: '#9d7153',
                 tension: 0.4,
                 fill: true,
-                backgroundColor: 'rgba(59, 130, 246, 0.1)'
+                backgroundColor: 'rgba(157, 113, 83, 0.1)'
             }, {
                 label: 'Réceptions',
                 data: [8, 10, 12, 18, 15, 5, 4],
-                borderColor: '#10b981',
+                borderColor: '#c5a059',
                 tension: 0.4,
                 fill: true,
-                backgroundColor: 'rgba(16, 185, 129, 0.1)'
+                backgroundColor: 'rgba(197, 160, 89, 0.1)'
             }]
         },
         options: {
             responsive: true,
             maintainAspectRatio: false,
-            plugins: { legend: { labels: { color: '#9ca3af' } } },
+            plugins: { 
+                legend: { 
+                    labels: { color: getComputedStyle(document.body).getPropertyValue('--text-secondary') } 
+                } 
+            },
             scales: {
-                y: { grid: { color: 'rgba(255,255,255,0.05)' }, ticks: { color: '#9ca3af' } },
-                x: { grid: { display: false }, ticks: { color: '#9ca3af' } }
+                y: { 
+                    grid: { color: 'rgba(157, 113, 83, 0.1)' }, 
+                    ticks: { color: getComputedStyle(document.body).getPropertyValue('--text-secondary') } 
+                },
+                x: { 
+                    grid: { display: false }, 
+                    ticks: { color: getComputedStyle(document.body).getPropertyValue('--text-secondary') } 
+                }
             }
         }
     });
@@ -240,14 +250,19 @@ include 'src/includes/header.php';
             labels: ['Disponibles', 'En cours', 'Maintenance'],
             datasets: [{
                 data: [45, 25, 5],
-                backgroundColor: ['#10b981', '#3b82f6', '#ef4444'],
+                backgroundColor: ['#8b9d77', '#9d7153', '#a35b4f'],
                 borderWidth: 0
             }]
         },
         options: {
             responsive: true,
             maintainAspectRatio: false,
-            plugins: { legend: { position: 'bottom', labels: { color: '#9ca3af' } } }
+            plugins: { 
+                legend: { 
+                    position: 'bottom', 
+                    labels: { color: getComputedStyle(document.body).getPropertyValue('--text-secondary') } 
+                } 
+            }
         }
     });
 </script>

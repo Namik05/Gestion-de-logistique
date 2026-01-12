@@ -24,6 +24,13 @@ include 'src/includes/header.php';
         padding: 30px;
         position: relative;
         overflow: hidden;
+        border: 1px solid var(--glass-border);
+        transition: var(--transition);
+    }
+    .resource-card:hover {
+        transform: translateY(-5px);
+        border-color: var(--accent-blue);
+        box-shadow: 0 10px 30px rgba(157, 113, 83, 0.1);
     }
     .status-badge {
         position: absolute;
@@ -35,9 +42,9 @@ include 'src/includes/header.php';
         font-weight: 700;
         text-transform: uppercase;
     }
-    .status-available { background: rgba(16, 185, 129, 0.1); color: var(--accent-green); }
-    .status-busy { background: rgba(59, 130, 246, 0.1); color: var(--accent-blue); }
-    .status-return { background: rgba(245, 158, 11, 0.1); color: #f59e0b; }
+    .status-available { background: rgba(139, 157, 119, 0.1); color: var(--accent-green); border: 1px solid rgba(139, 157, 119, 0.2); }
+    .status-busy { background: rgba(157, 113, 83, 0.1); color: var(--accent-blue); border: 1px solid rgba(157, 113, 83, 0.2); }
+    .status-return { background: rgba(163, 91, 79, 0.1); color: var(--accent-red); border: 1px solid rgba(163, 91, 79, 0.2); }
 
     .res-type {
         display: flex;

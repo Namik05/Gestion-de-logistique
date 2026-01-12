@@ -44,9 +44,17 @@ include 'src/includes/header.php';
 <style>
     nav#navbar { display: none; }
     .analytics-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; margin-bottom: 24px; }
-    .kpi-card { padding: 30px; display: flex; flex-direction: column; justify-content: center; }
-    .kpi-val { font-size: 2.5rem; font-weight: 800; color: var(--accent-blue); margin: 10px 0; }
-    .chart-box { padding: 30px; height: 350px; }
+    .kpi-card { 
+        padding: 30px; 
+        display: flex; 
+        flex-direction: column; 
+        justify-content: center; 
+        border: 1px solid var(--glass-border);
+        transition: var(--transition);
+    }
+    .kpi-card:hover { transform: translateY(-5px); border-color: var(--accent-blue); box-shadow: 0 10px 30px rgba(157, 113, 83, 0.1); }
+    .kpi-val { font-size: 2.8rem; font-weight: 800; color: var(--accent-blue); margin: 10px 0; letter-spacing: -1px; }
+    .chart-box { padding: 30px; height: 350px; border: 1px solid var(--glass-border); }
 </style>
 
 <?php include 'src/includes/sidebar.php'; ?>
@@ -96,7 +104,7 @@ include 'src/includes/header.php';
             labels: ['Livraisons', 'Réceptions'],
             datasets: [{
                 data: [<?php echo $ordersByType['LIVRAISON']; ?>, <?php echo $ordersByType['RECEPTION']; ?>],
-                backgroundColor: ['#3b82f6', '#10b981'],
+                backgroundColor: ['#9d7153', '#c5a059'],
                 borderWidth: 0
             }]
         },
@@ -115,8 +123,8 @@ include 'src/includes/header.php';
             datasets: [{
                 label: 'Commandes',
                 data: <?php echo json_encode(array_column($topSuppliers, 'orders_count')); ?>,
-                backgroundColor: 'rgba(59, 130, 246, 0.4)',
-                borderColor: '#3b82f6',
+                backgroundColor: 'rgba(157, 113, 83, 0.4)',
+                borderColor: '#9d7153',
                 borderWidth: 2,
                 borderRadius: 8
             }]
@@ -139,10 +147,10 @@ include 'src/includes/header.php';
             datasets: [{
                 label: 'Valorisation Stock (K DH)',
                 data: [120, 150, 140, 180, 210, <?php echo round($totalValuation/1000); ?>],
-                borderColor: '#3b82f6',
+                borderColor: '#9d7153',
                 tension: 0.4,
                 fill: true,
-                backgroundColor: 'rgba(59, 130, 246, 0.1)'
+                backgroundColor: 'rgba(157, 113, 83, 0.1)'
             }]
         },
         options: {

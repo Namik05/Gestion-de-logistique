@@ -25,23 +25,39 @@ include 'src/includes/header.php';
     nav#navbar { display: none; }
     .table-container {
         margin-top: 30px;
-        padding: 24px;
+        padding: 0;
+        overflow: hidden;
     }
     .badge {
-        padding: 4px 10px;
-        border-radius: 6px;
+        padding: 5px 12px;
+        border-radius: 20px;
         font-size: 0.8rem;
-        font-weight: 600;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
     }
-    .badge-national { background: rgba(59, 130, 246, 0.1); color: var(--accent-blue); }
-    .badge-intl { background: rgba(139, 92, 246, 0.1); color: #8b5cf6; }
+    .badge-national { background: rgba(157, 113, 83, 0.1); color: var(--accent-blue); border: 1px solid rgba(157, 113, 83, 0.2); }
+    .badge-intl { background: rgba(197, 160, 89, 0.1); color: var(--accent-gold); border: 1px solid rgba(197, 160, 89, 0.2); }
     
+    .data-table { width: 100%; border-collapse: collapse; text-align: left; }
+    .data-table th { 
+        padding: 20px; 
+        color: var(--text-secondary); 
+        font-weight: 700; 
+        font-size: 0.8rem;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        border-bottom: 1px solid var(--glass-border); 
+        background: rgba(157, 113, 83, 0.05);
+    }
+    .data-table td { padding: 18px 20px; border-bottom: 1px solid rgba(197, 160, 89, 0.05); color: var(--text-primary); }
+
     .btn-icon { 
-        background: transparent; 
-        border: 1px solid var(--glass-border); 
+        background: rgba(197, 160, 89, 0.05); 
+        border: 1px solid rgba(197, 160, 89, 0.1); 
         color: var(--text-secondary); 
         cursor: pointer; 
-        padding: 6px; 
+        padding: 8px; 
         border-radius: 8px; 
         transition: 0.2s; 
         display: inline-flex;
@@ -49,10 +65,12 @@ include 'src/includes/header.php';
         justify-content: center;
     }
     .btn-icon:hover { 
-        background: rgba(255,255,255,0.05); 
+        background: rgba(157, 113, 83, 0.1); 
         color: var(--accent-blue); 
         border-color: var(--accent-blue); 
+        transform: translateY(-1px);
     }
+    .btn-icon i { width: 18px; height: 18px; }
 </style>
 
 <?php include 'src/includes/sidebar.php'; ?>
@@ -69,16 +87,16 @@ include 'src/includes/header.php';
     </header>
 
     <?php if (isset($_GET['msg']) && $_GET['msg'] === 'success'): ?>
-        <div class="alert alert-success" style="margin-bottom: 20px; display: flex; align-items: center; gap: 10px; background: rgba(16, 185, 129, 0.1); color: var(--accent-green); padding: 15px; border-radius: 10px; border: 1px solid rgba(16, 185, 129, 0.2);">
+        <div class="alert alert-success" style="margin-bottom: 20px; display: flex; align-items: center; gap: 10px; background: rgba(139, 157, 119, 0.1); color: var(--accent-green); padding: 15px; border-radius: 10px; border: 1px solid rgba(139, 157, 119, 0.2);">
             <i data-lucide="check-circle"></i> Réception enregistrée avec succès !
         </div>
     <?php endif; ?>
 
     <div class="glass table-container">
-        <table style="width: 100%; border-collapse: collapse; text-align: left;">
+        <table class="data-table">
             <thead>
-                <tr style="border-bottom: 1px solid var(--glass-border); color: var(--text-secondary);">
-                    <th style="padding: 12px 0;">ID</th>
+                <tr>
+                    <th>ID</th>
                     <th>Date</th>
                     <th>Portée</th>
                     <th>Fournisseur</th>
@@ -90,26 +108,27 @@ include 'src/includes/header.php';
             <tbody>
                 <?php if (empty($receptions)): ?>
                     <tr>
-                        <td colspan="7" style="text-align: center; padding: 30px; color: var(--text-secondary);">Aucune réception trouvée.</td>
+                        <td colspan="7" style="text-align: center; padding: 40px; color: var(--text-secondary); font-style: italic;">Aucune réception trouvée.</td>
                     </tr>
                 <?php else: ?>
                     <?php foreach ($receptions as $rec): ?>
-                    <tr style="border-bottom: 1px solid var(--glass-border);">
-                        <td style="padding: 16px 0;">#RC-<?php echo $rec['id_reception']; ?></td>
+                    <tr>
+                        <td>#RC-<?php echo str_pad($rec['id_reception'], 4, '0', STR_PAD_LEFT); ?></td>
                         <td><?php echo date('d/m/Y', strtotime($rec['date_reception'])); ?></td>
                         <td>
                             <span class="badge <?php echo $rec['portee'] === 'INTERNATIONAL' ? 'badge-intl' : 'badge-national'; ?>">
                                 <?php echo $rec['portee']; ?>
                             </span>
                         </td>
-                        <td><?php echo htmlspecialchars($rec['nom_fournisseur'] ?? 'N/A'); ?></td>
+                        <td style="font-weight: 600;"><?php echo htmlspecialchars($rec['nom_fournisseur'] ?? 'N/A'); ?></td>
                         <td><?php echo htmlspecialchars($rec['incoterm'] ?: '-'); ?></td>
                         <td>
-                            <span style="color: <?php echo $rec['statut_reception'] === 'RECU' ? 'var(--accent-green)' : 'var(--accent-blue)'; ?>;">
-                                ● <?php echo $rec['statut_reception']; ?>
+                            <span style="display: flex; align-items: center; gap: 8px; color: <?php echo $rec['statut_reception'] === 'RECU' ? 'var(--accent-green)' : 'var(--accent-blue)'; ?>; font-weight: 600; font-size: 0.9rem;">
+                                <span style="width: 8px; height: 8px; border-radius: 50%; background: currentColor; box-shadow: 0 0 8px currentColor;"></span>
+                                <?php echo $rec['statut_reception']; ?>
                             </span>
                         </td>
-                        <td style="display: flex; gap: 8px;">
+                        <td style="display: flex; gap: 10px;">
                             <a href="facture_print.php?id=<?php echo $rec['id_commande']; ?>" target="_blank" class="btn-icon" title="Imprimer / PDF">
                                 <i data-lucide="printer"></i>
                             </a>

@@ -58,11 +58,14 @@ include 'src/includes/header.php';
         margin-top: 30px;
     }
     .stock-card {
-        padding: 24px;
+        padding: 30px;
         transition: var(--transition);
+        border: 1px solid var(--glass-border);
     }
     .stock-card:hover {
+        transform: translateY(-5px);
         border-color: var(--accent-blue);
+        box-shadow: 0 10px 30px rgba(197, 160, 89, 0.1);
     }
     .stock-header {
         display: flex;
@@ -89,17 +92,46 @@ include 'src/includes/header.php';
     }
     .progress-bar {
         height: 6px;
-        background: rgba(255,255,255,0.05);
-        border-radius: 3px;
+        background: rgba(30, 25, 22, 0.6);
+        border-radius: 10px;
         overflow: hidden;
         margin-top: 15px;
+        border: 1px solid rgba(255,255,255,0.05);
     }
     .progress-fill {
         height: 100%;
-        background: var(--accent-blue);
-        border-radius: 3px;
+        background: linear-gradient(90deg, #7a5840, #9d7153);
+        border-radius: 10px;
+        box-shadow: 0 0 10px rgba(157, 113, 83, 0.3);
     }
-    .progress-fill.danger { background: var(--accent-red); }
+    .progress-fill.danger { background: linear-gradient(90deg, #a35b4f, #c66e60); box-shadow: 0 0 10px rgba(163, 91, 79, 0.3); }
+
+    .data-table { width: 100%; border-collapse: collapse; text-align: left; font-size: 0.9rem; }
+    .data-table th { 
+        padding: 15px 20px; 
+        color: var(--text-secondary); 
+        font-weight: 700; 
+        font-size: 0.75rem;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        border-bottom: 1px solid var(--glass-border); 
+        background: rgba(30, 25, 22, 0.2);
+    }
+    .data-table td { padding: 15px 20px; border-bottom: 1px solid rgba(197, 160, 89, 0.05); color: var(--text-primary); }
+    .btn-icon-sm {
+        background: rgba(197, 160, 89, 0.05);
+        border: 1px solid rgba(197, 160, 89, 0.1);
+        color: var(--text-secondary);
+        padding: 6px;
+        border-radius: 6px;
+        transition: 0.2s;
+        cursor: pointer;
+    }
+    .btn-icon-sm:hover {
+        background: rgba(157, 113, 83, 0.1);
+        color: var(--accent-blue);
+        border-color: var(--accent-blue);
+    }
 </style>
 
 <?php include 'src/includes/sidebar.php'; ?>
@@ -163,9 +195,11 @@ include 'src/includes/header.php';
                         <div class="progress-fill <?php echo $isLow ? 'danger' : ''; ?>" style="width: <?php echo $fillWidth; ?>%;"></div>
                     </div>
 
-                    <div style="margin-top: 20px; display: flex; justify-content: flex-end; gap: 10px;">
+                    <div style="margin-top: 25px; display: flex; justify-content: flex-end;">
                         <?php if ($_SESSION['user']['role'] === 'ADMIN'): ?>
-                            <a href="ajuster_stock.php?id=<?php echo $s['id_stock']; ?>" class="btn btn-outline" style="padding: 6px 12px; font-size: 0.8rem;">Ajuster</a>
+                            <a href="ajuster_stock.php?id=<?php echo $s['id_stock']; ?>" class="btn-icon-sm" title="Ajuster">
+                                <i data-lucide="settings-2" style="width: 16px; height: 16px;"></i>
+                            </a>
                         <?php endif; ?>
                     </div>
                 </div>
@@ -174,12 +208,14 @@ include 'src/includes/header.php';
     </div>
 
     <!-- Inventory History (Simplified) -->
-    <div class="glass" style="margin-top: 40px; padding: 24px;">
-        <h3 style="margin-bottom: 20px;">Mouvements récents</h3>
-        <table style="width: 100%; border-collapse: collapse; text-align: left; font-size: 0.9rem;">
+    <div class="glass" style="margin-top: 40px; padding: 0; overflow: hidden;">
+        <div style="padding: 20px; border-bottom: 1px solid var(--glass-border); background: rgba(30, 25, 22, 0.2);">
+            <h3 style="font-size: 1.1rem; font-weight: 700;">Mouvements récents</h3>
+        </div>
+        <table class="data-table">
             <thead>
-                <tr style="border-bottom: 1px solid var(--glass-border); color: var(--text-secondary);">
-                    <th style="padding: 12px 0;">Produit</th>
+                <tr>
+                    <th>Produit</th>
                     <th>Action</th>
                     <th>Quantité</th>
                     <th>Utilisateur</th>
@@ -187,16 +223,16 @@ include 'src/includes/header.php';
                 </tr>
             </thead>
             <tbody>
-                <tr style="border-bottom: 1px solid var(--glass-border);">
-                    <td style="padding: 16px 0;">Palettes Bois</td>
-                    <td><span style="color: var(--accent-green);">+ Entrée</span></td>
+                <tr>
+                    <td style="font-weight: 600;">Palettes Bois</td>
+                    <td><span style="display: flex; align-items: center; gap: 6px; color: var(--accent-green); font-weight: 700;"><i data-lucide="arrow-up-right" style="width: 14px; height: 14px;"></i> Entrée</span></td>
                     <td>50</td>
                     <td>Admin</td>
                     <td>Aujourd'hui, 14:20</td>
                 </tr>
-                <tr style="border-bottom: 1px solid var(--glass-border);">
-                    <td style="padding: 16px 0;">Film Étirable</td>
-                    <td><span style="color: var(--accent-red);">- Sortie</span></td>
+                <tr>
+                    <td style="font-weight: 600;">Film Étirable</td>
+                    <td><span style="display: flex; align-items: center; gap: 6px; color: var(--accent-red); font-weight: 700;"><i data-lucide="arrow-down-right" style="width: 14px; height: 14px;"></i> Sortie</span></td>
                     <td>12</td>
                     <td>Employé Logi</td>
                     <td>Hier, 09:12</td>

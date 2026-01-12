@@ -50,11 +50,11 @@
         background: transparent;
     }
     .sidebar::-webkit-scrollbar-thumb {
-        background: rgba(255, 255, 255, 0.1);
+        background: rgba(157, 113, 83, 0.1);
         border-radius: 10px;
     }
     .sidebar::-webkit-scrollbar-thumb:hover {
-        background: rgba(59, 130, 246, 0.3);
+        background: rgba(157, 113, 83, 0.3);
     }
 
     .sidebar-header {
@@ -79,7 +79,7 @@
     }
     
     .sidebar-toggle:hover {
-        background: rgba(59, 130, 246, 0.1);
+        background: rgba(157, 113, 83, 0.1);
         color: var(--accent-blue);
     }
 
@@ -141,12 +141,12 @@
         height: 20px;
     }
     .sidebar-links a:hover, .sidebar-links a.active {
-        background: rgba(255, 255, 255, 0.05);
+        background: rgba(157, 113, 83, 0.05);
         color: var(--accent-blue);
     }
     .sidebar-links a.active {
-        background: rgba(59, 130, 246, 0.1);
-        border: 1px solid rgba(59, 130, 246, 0.2);
+        background: rgba(157, 113, 83, 0.1);
+        border: 1px solid rgba(157, 113, 83, 0.2);
     }
     .divider {
         height: 1px;

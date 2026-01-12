@@ -5,6 +5,7 @@ if (!isset($_SESSION['user'])) {
     exit;
 }
 require_once 'src/config/db.php';
+include 'src/includes/header.php';
 include 'src/includes/sidebar.php';
 
 $operations = [];
@@ -22,14 +23,6 @@ if ($pdo) {
     <header style="margin-bottom: 40px;">
         <h1 style="font-size: 1.8rem;">Historique Logistiques</h1>
         <p style="color: var(--text-secondary);">Liste complète des réceptions et livraisons.</p>
-            <!-- Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-    <!-- Main Style -->
-    <link rel="stylesheet" href="public/css/style.css">
-    <!-- Icons (Lucide) -->
-    <script src="https://unpkg.com/lucide@latest"></script>
     </header>
 
     <div class="glass" style="padding: 24px;">
@@ -51,8 +44,8 @@ if ($pdo) {
                     <tr style="border-bottom: 1px solid var(--glass-border);">
                         <td style="padding: 16px 0;">#CMD-<?php echo $op['id_commande']; ?></td>
                         <td>
-                            <span style="background: <?php echo $op['type'] == 'LIVRAISON' ? 'rgba(59, 130, 246, 0.1)' : 'rgba(245, 158, 11, 0.1)'; ?>; 
-                                       color: <?php echo $op['type'] == 'LIVRAISON' ? 'var(--accent-blue)' : '#f59e0b'; ?>; 
+                            <span style="background: <?php echo $op['type'] == 'LIVRAISON' ? 'rgba(157, 113, 83, 0.1)' : 'rgba(197, 160, 89, 0.1)'; ?>; 
+                                       color: <?php echo $op['type'] == 'LIVRAISON' ? 'var(--accent-blue)' : '#c5a059'; ?>; 
                                        padding: 4px 8px; border-radius: 6px; font-size: 0.8rem;">
                                 <?php echo $op['type']; ?>
                             </span>
